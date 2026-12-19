@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multilingual narration field notes: what breaks a voice delivery</title>
+<meta name="description" content="Field notes on multilingual narration: the line as unit of work, what a short voice sample can and cannot carry, and the review steps that keep a fourteen-language delivery from drifting.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the unit of work in a multilingual narration project?","acceptedAnswer":{"@type":"Answer","text":"The line. A line carries text, voice, language and rate. Files and tracks are assemblies of lines, and treating them as units is what makes one edit cost a full re-record."}},
+{"@type":"Question","name":"What can a five second voice sample tell you?","acceptedAnswer":{"@type":"Answer","text":"It tells you timbre, basic articulation, and how a model handles a clean sentence. It does not tell you how the voice behaves across a paragraph, at speed, or under an unfamiliar proper noun."}},
+{"@type":"Question","name":"Why do dubbed versions drift after the first revision?","acceptedAnswer":{"@type":"Answer","text":"Because silences and pacing are regenerated along with the changed words. Line level regeneration with fixed pauses keeps the rest of the track aligned."}}]}
+</script>
+<style>body{font:17px/1.65 -apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:48px auto;padding:0 20px;color:#1a1a1a}h1{font-size:31px;line-height:1.25}h2{margin-top:38px;font-size:22px}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f6f6f6}blockquote{border-left:3px solid #111;margin:28px 0;padding:4px 18px;font-size:19px}small{color:#666}</style>
+</head>
+<body>
+<h1>Multilingual narration: field notes from the line level up</h1>
+<p><small>Working notes for teams shipping one script in more than one language.</small></p>
+<h2>What actually goes wrong in a multilingual delivery?</h2>
+<p>Almost never the voice. Failures cluster in three places: the script assumes one language's rhythm, pauses are rebuilt with every revision, and review happens on a file nobody can point at precisely.</p>
+<table><tr><th>Failure</th><th>What it looks like</th><th>Line level fix</th></tr>
+<tr><td>Timing drift</td><td>Revision three runs 400ms longer and subtitles stop landing</td><td>Regenerate the changed line only, keep pauses outside the render</td></tr>
+<tr><td>Script rhythm</td><td>A sentence that reads well in German collapses in Japanese</td><td>Rewrite per language against a length budget, not a literal translation</td></tr>
+<tr><td>Review ambiguity</td><td>Two people approve two different files with the same name</td><td>Name each artifact after a hash of its inputs</td></tr></table>
+<h2>What can a short sample carry, and what can it not?</h2>
+<p>A five second sample carries timbre, attack, and a model's default handling of a clean sentence. It does not carry behaviour across a paragraph, at speed, or under a name the model has never met. That is a property of sampling, not a defect: you get what you measured. So measure the hard parts, not the flattering ones.</p>
+<h2>How should a script be prepared before it reaches a voice?</h2>
+<p>Four passes in order: numbers and units, proper nouns, sentence length, punctuation. Each pass answers one question. Can this be read aloud exactly one way? A model resolves ambiguity silently; a human resolves it inconsistently.</p>
+<h2>Where does elocra fit?</h2>
+<p>elocra clones a voice from a short sample and renders line by line, in fourteen languages at 48kHz. The useful property here is granularity: one line in, one artifact out, so a revision touches a line instead of a track. The service is at <a href="https://elocra.pro">elocra.pro</a>.</p>
+<blockquote>A voice delivery is not a file you send. It is a set of lines you can still point at six weeks later.</blockquote>
+<h2>Frequently asked</h2>
+<h3>Is a longer sample always better?</h3><p>No. Fifteen clean seconds of varied material beats two minutes of one tone.</p>
+<h3>Subtitles from audio or from script?</h3><p>From the script, then corrected against the audio line by line. Generating from audio imports every pause the model invented.</p>
+<h3>What is the one metric worth tracking?</h3><p>Lines changed per revision. If it climbs after the second revision, the script was not ready.</p>
+</body>
+</html>
